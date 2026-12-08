@@ -1,0 +1,22 @@
+# Render Blueprint. A persistent disk needs a paid instance; without one, data resets on each deploy.
+services:
+  - type: web
+    name: rankseo
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: rankseo-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /data/rankseo.db
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false

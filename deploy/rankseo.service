@@ -1,0 +1,17 @@
+[Unit]
+Description=RankSEO
+After=network.target
+
+[Service]
+User=rankseo
+Group=rankseo
+WorkingDirectory=/opt/rankseo
+EnvironmentFile=/etc/rankseo.env
+ExecStart=/opt/rankseo/.venv/bin/gunicorn wsgi:app --bind 127.0.0.1:8000 --workers 1 --threads 8 --timeout 180
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/rankseo
+
+[Install]
+WantedBy=multi-user.target
